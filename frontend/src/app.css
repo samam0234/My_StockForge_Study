@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans KR", "Segoe UI", sans-serif;
+  --font-display: Syne, sans-serif;
+  --color-ink: #14120f;
+  --color-panel: #221e19;
+  --color-paper: #f6f1e7;
+  --color-copper: #e0a36a;
+  --color-pine: #8ed0aa;
+  --color-brick: #e08b82;
+  --color-line: #3c352d;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(880px 420px at 0% -10%, rgb(224 163 106 / 0.16), transparent 55%),
+    var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-copper);
+  outline-offset: 2px;
+}
