@@ -6,7 +6,9 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.deps import get_current_user
 from app.models import User
-from app.schemas import NewsResponse, SearchResponse, SentimentResponse, StockDetail
+from app.schemas import GuidedSearchResponse, NewsResponse, QuestionBody, SearchResponse, SentimentResponse, StockDetail, AnalysisResponse
+from app.services.assistant import ask_about_symbol, guide_search
+from app.services.llm import LocalModelError
 from app.services.market import MarketDataError
 from app.services.news import analyze_sentiment, list_news
 from app.services.stocks import get_candles, get_quote, search_stocks
@@ -28,6 +30,18 @@ def search(
         return search_stocks(db, q)
     except MarketDataError as exc:
         raise _market_error(exc) from exc
+
+
+@router.post("/search/guide", response_model=GuidedSearchResponse)
+def guided_search(
+    body: QuestionBody,
+    db: Annotated[Session, Depends(get_db)],
+    _: Annotated[User, Depends(get_current_user)],
+) -> dict:
+    try:
+        return guide_search(db, body.question)
+    except (MarketDataError, LocalModelError) as exc:
+        raise HTTPException(status_code=exc.status_code, detail=str(exc)) from exc
 
 
 @router.get("/{symbol}", response_model=StockDetail)
@@ -82,3 +96,16 @@ def stock_sentiment(
         return analyze_sentiment(db, symbol)
     except MarketDataError as exc:
         raise _market_error(exc) from exc
+
+
+@router.post("/{symbol}/ask", response_model=AnalysisResponse)
+def ask_stock(
+    symbol: str,
+    body: QuestionBody,
+    db: Annotated[Session, Depends(get_db)],
+    _: Annotated[User, Depends(get_current_user)],
+) -> dict:
+    try:
+        return ask_about_symbol(db, symbol, body.question)
+    except (MarketDataError, LocalModelError) as exc:
+        raise HTTPException(status_code=exc.status_code, detail=str(exc)) from exc

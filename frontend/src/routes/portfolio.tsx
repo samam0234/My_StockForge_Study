@@ -1,5 +1,6 @@
 import { Title } from "@solidjs/meta";
 import { createMemo, createSignal, For, Show } from "solid-js";
+import AskBox from "../components/AskBox";
 import RequireAuth from "../components/RequireAuth";
 import { api } from "../lib/api";
 import { money, shares, signedPercent, tone, weightPercent } from "../lib/format";
@@ -199,6 +200,12 @@ function PortfolioScreen() {
       <Title>포트폴리오 - StockForge</Title>
       <h1 class="font-display text-4xl">포트폴리오</h1>
       <p class="mt-2 text-sm text-paper/70">수량과 평균 매입가를 기록하면 현재가 기준 평가금액, 손익, 비중을 계산합니다.</p>
+      <AskBox
+        endpoint="/portfolio/ask"
+        title="보유 설명"
+        placeholder="지금 비중에서 한 종목에 몰린 부분이 있나요?"
+        presets={["보유 종목의 비중과 손익을 쉽게 설명해 줘"]}
+      />
       <AddForm onAdded={bump} />
       <Table version={version()} onChange={bump} />
     </main>

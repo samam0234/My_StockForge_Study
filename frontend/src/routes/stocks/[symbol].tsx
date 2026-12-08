@@ -2,6 +2,7 @@ import { Title } from "@solidjs/meta";
 import { useParams } from "@solidjs/router";
 import { createMemo, createSignal, Show } from "solid-js";
 import PriceChart from "../../components/PriceChart";
+import AskBox from "../../components/AskBox";
 import RequireAuth from "../../components/RequireAuth";
 import { compact, money, signedPercent, tone } from "../../lib/format";
 import { sectorLabel, sentimentClass, sentimentLabel } from "../../lib/labels";
@@ -150,6 +151,12 @@ function StockScreen() {
       <Title>종목 - StockForge</Title>
       <QuotePanel symbol={params.symbol} />
       <SentimentPanel symbol={params.symbol} />
+      <AskBox
+        endpoint={`/stocks/${params.symbol}/ask`}
+        title="자료로 질문"
+        placeholder="이 뉴스에서 반복되는 표현이 있나요?"
+        presets={["최근 뉴스를 한글로 요약해 줘", "오늘 시세와 감성을 같이 설명해 줘"]}
+      />
       <p class="mt-6 text-sm text-paper/60">
         <a href="/portfolio" class="text-copper">
           포트폴리오

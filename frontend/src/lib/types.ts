@@ -142,3 +142,19 @@ export interface Recommendation {
   candidates: Advice[];
   disclaimer: string;
 }
+
+export interface Analysis {
+  subject: string;
+  question: string;
+  answer: string;
+  model: string;
+  cached: boolean;
+  disclaimer: string;
+}
+
+export interface GuidedSearch extends SearchResponse {
+  interpretation: string;
+  sectors: string[];
+  model: string;
+  answer_cached: boolean;
+}

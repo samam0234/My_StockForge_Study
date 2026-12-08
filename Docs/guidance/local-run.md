@@ -11,3 +11,5 @@
 캐시 TTL 안에서는 같은 종목을 다시 열어도 yfinance와 Hugging Face를 다시 치지 않아야 한다. 응답의 `cached`가 참이면 그 상태다.
 
 FinBERT를 쓰려면 `backend/.env`에 `HF_TOKEN`을 넣는다. 없으면 화면에 `사전 기반 대체`가 보인다.
+
+말로 찾기와 종목 질문은 로컬 Ollama의 `gemma4:e4b`를 사용한다. 모델이 없으면 `ollama pull gemma4:e4b`로 받는다. 이 모델은 감성 라벨을 대체하지 않고, 이미 불러 온 자료를 한국어로 설명한다.

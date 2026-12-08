@@ -41,7 +41,7 @@ npm run dev
 
 기본 데이터베이스 주소는 `postgresql+psycopg://stockforge:stockforge@127.0.0.1:5433/stockforge`다. 비밀 값은 `backend/.env.example`을 `.env`로 복사해 바꾼다. FinBERT를 쓰려면 `HF_TOKEN`을 넣는다. 토큰이 없으면 감성 결과는 `사전 기반 대체`로 표시된다.
 
-브라우저에서 회원가입 후 프로필을 저장하고, 검색 → 종목 → 포트폴리오 → 추천 순서로 확인한다.
+브라우저에서 회원가입 후 프로필을 저장하고, 검색 → 종목 → 포트폴리오 → 추천 순서로 확인한다. 검색의 `말로 찾기`와 종목·포트폴리오의 질문은 로컬 Ollama `gemma4:e4b`가 답한다. 모델이 없으면 `ollama pull gemma4:e4b`로 받는다.
 
 ## 테스트
 

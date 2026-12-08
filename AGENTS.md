@@ -8,7 +8,8 @@ StockForge는 종목 검색, 뉴스 감성, 포트폴리오, 위험 성향 참�
 
 - Frontend: `frontend/` — SolidJS 2 Start mode(`solid({ start: true })`), TypeScript, Tailwind CSS. SolidStart는 쓰지 않는다. MVP는 SPA다.
 - Backend: `backend/` — FastAPI, Python 3.12, PostgreSQL.
-- 시세·뉴스: yfinance. 감성: Hugging Face Inference의 `ProsusAI/finbert`. `HF_TOKEN`이 없거나 호출이 실패하면 사전 기반으로 대체하고 `lexicon`이라고 표시한다.
+- 시세·뉴스: yfinance. 감성 라벨: Hugging Face Inference의 `ProsusAI/finbert`. `HF_TOKEN`이 없거나 호출이 실패하면 사전 기반으로 대체하고 `lexicon`이라고 표시한다.
+- 해설과 말로 찾기: 로컬 Ollama의 `gemma4:e4b`. 모델은 이미 모은 시세·뉴스·보유 자료만 보고 한국어로 설명한다. 감성 분류 모델을 대체하거나 파인튜닝하지 않는다.
 - 캐시: PostgreSQL TTL. 시세 10분, 차트·검색 15분, 뉴스 90분, 감성 12시간. 캐시가 유효하면 외부 호출을 하지 않는다. 같은 키의 동시 요청은 프로세스 안 잠금으로 한 번만 나간다.
 
 ## 면책

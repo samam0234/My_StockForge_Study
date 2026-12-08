@@ -18,6 +18,10 @@
 | GET | `/profile` | 위험 성향과 선택 가능한 섹터 |
 | PUT | `/profile` | 위험 성향, 기간, 관심 섹터 |
 | GET | `/recommendation` | 비중 조정 참고와 관심 후보 |
+| POST | `/stocks/search/guide` | 문장을 로컬 Gemma가 검색 조건으로 바꾼 뒤 검색 |
+| POST | `/stocks/{symbol}/ask` | 해당 종목의 시세·뉴스를 근거로 한 설명 |
+| POST | `/portfolio/ask` | 보유 수량·손익·비중을 근거로 한 설명 |
+| GET | `/assistant/status` | 로컬 `gemma4:e4b` 연결 여부 |
 | GET | `/health` | 데이터베이스 연결 |
 
 감성 라벨은 `positive`, `neutral`, `negative`다. 뉴스 항목의 `sentiment_score`는 0~1 신뢰도다. 종목 요약과 포트폴리오의 `sentiment_score`는 긍정은 양수, 부정은 음수인 -1~1 값이다.

@@ -178,3 +178,34 @@ class RecommendationOut(BaseModel):
     adjustments: list[AdviceItem]
     candidates: list[AdviceItem]
     disclaimer: str
+
+
+class QuestionBody(BaseModel):
+    question: str = Field(min_length=2, max_length=400)
+
+
+class AnalysisResponse(BaseModel):
+    subject: str
+    question: str
+    answer: str
+    model: str
+    cached: bool
+    disclaimer: str
+
+
+class GuidedSearchResponse(BaseModel):
+    query: str
+    results: list[SearchHit]
+    cached: bool
+    stale: bool
+    fetched_at: datetime
+    interpretation: str
+    sectors: list[str]
+    model: str
+    answer_cached: bool
+
+
+class AssistantStatus(BaseModel):
+    model: str
+    available: bool
+    disclaimer: str

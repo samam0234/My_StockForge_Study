@@ -11,6 +11,8 @@ class Settings(BaseSettings):
     hf_model: str = "ProsusAI/finbert"
     hf_api_url: str = "https://router.huggingface.co/hf-inference/models/ProsusAI/finbert"
     cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
+    ollama_base_url: str = "http://127.0.0.1:11434"
+    ollama_model: str = "gemma4:e4b"
 
     @property
     def cors_origin_list(self) -> list[str]:

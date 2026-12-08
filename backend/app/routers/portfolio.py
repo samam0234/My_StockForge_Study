@@ -6,7 +6,9 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.deps import get_current_user
 from app.models import User
-from app.schemas import HoldingBody, HoldingOut, HoldingUpdate, PortfolioOut
+from app.schemas import AnalysisResponse, HoldingBody, HoldingOut, HoldingUpdate, PortfolioOut, QuestionBody
+from app.services.assistant import ask_about_portfolio
+from app.services.llm import LocalModelError
 from app.services.market import MarketDataError
 from app.services.portfolio import PortfolioError, add_holding, build_portfolio, delete_holding, update_holding
 
@@ -27,6 +29,18 @@ def read_portfolio(
     user: Annotated[User, Depends(get_current_user)],
 ) -> dict:
     return build_portfolio(db, user)
+
+
+@router.post("/ask", response_model=AnalysisResponse)
+def ask_portfolio(
+    body: QuestionBody,
+    db: Annotated[Session, Depends(get_db)],
+    user: Annotated[User, Depends(get_current_user)],
+) -> dict:
+    try:
+        return ask_about_portfolio(db, user, body.question)
+    except LocalModelError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=str(exc)) from exc
 
 
 @router.post("/holdings", response_model=HoldingOut, status_code=201)
