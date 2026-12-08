@@ -2,7 +2,7 @@
 
 - 일시: 2026-12-08 17:44
 - 브랜치: feature/local-gemma
-- 커밋: 커밋 생성 후 해시 기록
+- 커밋: c255e14055fa1b91d3bcfa3f19013e9be4debfc5
 - 작성자: samam0234
 
 ## 요약
